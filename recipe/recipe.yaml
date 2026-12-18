@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.19.0"
+  version: "0.20.0"
   build_number: 0
   cuda_build_string: cuda${{ cuda_compiler_version | version_to_buildstring }}
   # ensure arm_variant_type gets detected as a used variable
@@ -13,7 +13,7 @@ recipe:
 
 source:
   url: https://github.com/CVCUDA/CV-CUDA/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 8659124529341bdffeb11d88c2ed189a68d5817dd3f77a35248824dd29bd2fed
+  sha256: bbeebaf405917f34763c0dea4e098bdd87da6dcaa8ef0e2378719311de12dc35
   patches:
     - patches/0001-fix-libdir.patch
     - patches/0002-use-dynamic-cuda-libs.patch
@@ -37,9 +37,9 @@ outputs:
       script:
         file: build.sh
         env:
-          c_stdlib_version: ${{ c_stdlib_version }}
-          cxx_compiler_version: ${{ cxx_compiler_version }}
-          cuda_arch_version: ${{ cuda_arch_version }}
+          c_stdlib_version: ${{ c_stdlib_version | default("") }}
+          cxx_compiler_version: ${{ cxx_compiler_version | default("") }}
+          cuda_arch_version: ${{ cuda_arch_version | default("") }}
     requirements:
       build:
         - ${{ compiler('c') }}
